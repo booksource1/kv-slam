@@ -94,7 +94,7 @@ h1 {
   margin-top: 21px;
 }
 
-.resources a, .citation-heading button {
+.resources a, .resource-placeholder, .citation-heading button {
   display: inline-flex;
   align-items: center;
   min-height: 38px;
@@ -111,6 +111,7 @@ h1 {
 .citation-heading button:hover { background: var(--surface); }
 .resources a { border-color: var(--accent); background: var(--accent); color: #fff; }
 .resources a:hover { background: #204265; }
+.resource-placeholder { background: var(--surface); color: var(--muted); }
 
 main.page { padding-bottom: 60px; }
 .section { margin-top: 40px; scroll-margin-top: 24px; }
