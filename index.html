@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KV-SLAM: Real-Time SLAM via Flexible KV Caching. Paper, video, method, and 3D mapping examples.">
+  <meta name="theme-color" content="#ffffff">
+  <title>KV-SLAM · Real-Time SLAM via Flexible KV Caching</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="project.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="page masthead">
+    <h1>KV-SLAM: Real-Time SLAM via Flexible KV Caching</h1>
+    <ul class="authors" aria-label="Authors">
+      <li><a href="https://scholar.google.com/citations?user=konbcFoAAAAJ">Shuyuan Zhang</a><sup>*</sup></li>
+      <li><a href="https://yuzhoucheng.com/">Yuzhou Cheng</a><sup>*</sup></li>
+      <li><a href="https://marwan99.github.io/">Marwan Taher</a></li>
+      <li><a href="https://www.doc.ic.ac.uk/~ajd/">Andrew J. Davison</a></li>
+    </ul>
+    <p class="affiliation">Department of Computing, Imperial College London</p>
+    <p class="equal"><sup>*</sup> Equal contribution</p>
+
+    <nav class="resources" aria-label="Paper resources">
+      <a href="assets/paper.pdf">Paper</a>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <section id="abstract" class="section" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p>We present KV-SLAM, a real-time monocular dense SLAM system built around flexible key–value (KV) caching with an off-the-shelf geometry model. A bounded local cache supports frame-level tracking, while a persistent global keyframe map retains a longer history. When the cache lacks sufficient geometric support, KV-SLAM selects views from the global map. It rebuilds the cache from these views if they suffice. Otherwise, it adds the current frame as a keyframe and builds the cache from both. This design enables continued localisation in mapped regions while controlling keyframe growth. KV-SLAM achieves state-of-the-art performance across indoor and outdoor benchmarks and runs at approximately 35 FPS end-to-end on 7-Scenes using a single consumer GPU.</p>
+
+      <video id="video" controls playsinline preload="none" poster="assets/video-poster.webp" width="1440" height="768" aria-label="KV-SLAM video">
+        <source src="assets/supplementary.mp4" type="video/mp4">
+        <p><a href="assets/supplementary.mp4">Open video</a></p>
+      </video>
+    </section>
+
+    <section id="method" class="section" aria-labelledby="method-title">
+      <h2 id="method-title">Method</h2>
+      <figure class="diagram">
+        <a href="assets/method.webp" aria-label="Open the full-size KV-SLAM system diagram">
+          <img src="assets/method.webp" width="1922" height="656" loading="lazy" alt="KV-SLAM system diagram showing local KV tracking, historical support view selection, map reuse or local mapping, and global optimisation.">
+        </a>
+        <figcaption><strong>System diagram of KV-SLAM.</strong> Each frame queries the local KV cache using the off-the-shelf π<sup>3</sup>X model for pose and dense geometry, with pointmap matches to active keyframes assessing geometric support. When support is insufficient, we select complementary historical keyframes. If their support is sufficient, a rebuilt and validated cache enables map reuse without adding a keyframe. Otherwise, the current frame becomes a keyframe and is jointly processed with the selected views for local mapping, fusing historical pointmaps and rebuilding the cache. Relative-pose constraints connect the new keyframe to its support views in the backend graph, whose global optimisation updates the local-to-world alignment for subsequent tracking.</figcaption>
+      </figure>
+    </section>
+
+    <section id="results" class="section results" aria-labelledby="results-title">
+      <h2 id="results-title">Results</h2>
+      <figure>
+        <a href="assets/hero.webp" aria-label="Open the full-size 3D reconstructions">
+          <img src="assets/hero.webp" width="1920" height="755" loading="lazy" alt="KV-SLAM reconstructions of a multi-level building, a multi-room interior, and an outdoor square from handheld smartphone video.">
+        </a>
+        <figcaption><strong>3D maps from handheld RGB video.</strong> KV-SLAM reconstructs a multi-level building (16,200 frames, 25.6 FPS), a multi-room interior (8,086 frames, 30.4 FPS), and an outdoor square (11,357 frames, 28.5 FPS).</figcaption>
+      </figure>
+      <figure class="map-reuse">
+        <a href="assets/map-reuse.webp" aria-label="Open the full-size map reuse comparison with VGGT-SLAM 2.0">
+          <img src="assets/map-reuse.webp" width="1400" height="896" loading="lazy" alt="Piano scene during first-pass mapping and later localisation, with keyframe and FPS curves comparing KV-SLAM and VGGT-SLAM 2.0.">
+        </a>
+        <figcaption><strong>Map reuse vs. VGGT-SLAM 2.0.</strong> During revisits to the piano scene, KV-SLAM uses the map from its first pass. Its keyframe count stabilises at 11, while VGGT-SLAM 2.0 adds keyframes until it reaches 185.</figcaption>
+      </figure>
+    </section>
+
+    <section id="citation" class="section" aria-labelledby="citation-title">
+      <div class="citation-heading">
+        <h2 id="citation-title">BibTeX</h2>
+        <button type="button" id="copy-citation" hidden>Copy BibTeX</button>
+      </div>
+      <pre><code id="bibtex">@misc{zhang2026kvslam,
+  author = {Zhang, Shuyuan and Cheng, Yuzhou and Taher, Marwan and Davison, Andrew J.},
+  title  = {{KV-SLAM}: Real-Time {SLAM} via Flexible {KV} Caching},
+  note   = {Preprint},
+  year   = {2026}
+}</code></pre>
+      <span id="copy-status" class="visually-hidden" role="status"></span>
+    </section>
+  </main>
+</body>
+</html>
