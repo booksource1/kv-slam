@@ -34,9 +34,9 @@
       <h2 id="abstract-title">Abstract</h2>
       <p>We present KV-SLAM, a real-time monocular dense SLAM system built around flexible key–value (KV) caching with an off-the-shelf geometry model. A bounded local cache supports frame-level tracking, while a persistent global keyframe map retains a longer history. When the cache lacks sufficient geometric support, KV-SLAM selects views from the global map. It rebuilds the cache from these views if they suffice. Otherwise, it adds the current frame as a keyframe and builds the cache from both. This design enables continued localisation in mapped regions while controlling keyframe growth. KV-SLAM achieves state-of-the-art performance across indoor and outdoor benchmarks and runs at approximately 35 FPS end-to-end on 7-Scenes using a single consumer GPU.</p>
 
-      <video id="video" controls playsinline preload="none" poster="assets/video-poster.webp" width="1440" height="768" aria-label="KV-SLAM video">
-        <source src="assets/supplementary.mp4" type="video/mp4">
-        <p><a href="assets/supplementary.mp4">Open video</a></p>
+      <video id="video" controls playsinline preload="none" poster="assets/indoor-outdoor-poster.webp" width="1440" height="768" aria-label="KV-SLAM indoor and outdoor results">
+        <source src="assets/indoor-outdoor.mp4" type="video/mp4">
+        <p><a href="assets/indoor-outdoor.mp4">Open indoor and outdoor results video</a></p>
       </video>
     </section>
 
@@ -48,6 +48,10 @@
         </a>
         <figcaption><strong>System diagram of KV-SLAM.</strong> Each frame queries the local KV cache using the off-the-shelf π<sup>3</sup>X model for pose and dense geometry, with pointmap matches to active keyframes assessing geometric support. When support is insufficient, we select complementary historical keyframes. If their support is sufficient, a rebuilt and validated cache enables map reuse without adding a keyframe. Otherwise, the current frame becomes a keyframe and is jointly processed with the selected views for local mapping, fusing historical pointmaps and rebuilding the cache. Relative-pose constraints connect the new keyframe to its support views in the backend graph, whose global optimisation updates the local-to-world alignment for subsequent tracking.</figcaption>
       </figure>
+      <video id="room-video" controls playsinline preload="none" poster="assets/room-poster.webp" width="1440" height="768" aria-label="KV-SLAM Room method demonstration">
+        <source src="assets/room.mp4" type="video/mp4">
+        <p><a href="assets/room.mp4">Open Room method video</a></p>
+      </video>
     </section>
 
     <section id="results" class="section results" aria-labelledby="results-title">
