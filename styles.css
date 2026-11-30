@@ -74,6 +74,7 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: baseline;
   gap: 4px 18px;
   margin: 23px 0 4px;
   padding: 0;
