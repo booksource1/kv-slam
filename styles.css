@@ -84,6 +84,7 @@ h1 {
 }
 
 .authors li { white-space: nowrap; }
+.authors a { text-decoration: none; }
 .affiliation, .equal { color: var(--muted); font-size: 14px; }
 .equal { margin-top: 2px; }
 
